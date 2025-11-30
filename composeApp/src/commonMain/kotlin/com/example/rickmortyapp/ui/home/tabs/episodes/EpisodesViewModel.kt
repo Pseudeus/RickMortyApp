@@ -25,4 +25,16 @@ class EpisodesViewModel(private val repository: Repository) : ViewModel() {
             )
         }
     }
+
+    fun onPlaySelected(url: String) {
+        _state.update { currentState ->
+            currentState.copy(playVideo = url)
+        }
+    }
+
+    fun onCloseVideo() {
+        _state.update { currentState ->
+            currentState.copy(playVideo = "")
+        }
+    }
 }

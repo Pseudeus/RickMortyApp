@@ -1,8 +1,19 @@
 package com.example.rickmortyapp.core.ui.navigation
 
-sealed class Routes(val route: String) {
-    data object Home : Routes("home")
+import kotlinx.serialization.Serializable
 
-    data object Episodes : Routes("episodes")
-    data object Characters : Routes("characters")
+@Serializable
+data object Home
+
+@Serializable
+data class CharacterDetails(val characterModel: String)
+
+
+sealed interface HomeBottomNavPaths {
+
+    @Serializable
+    data object Episodes : HomeBottomNavPaths
+
+    @Serializable
+    data object Characters : HomeBottomNavPaths
 }

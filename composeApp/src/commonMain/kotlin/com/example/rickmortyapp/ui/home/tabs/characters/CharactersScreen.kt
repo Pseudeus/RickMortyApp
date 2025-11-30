@@ -44,18 +44,19 @@ import rickmortyapp.composeapp.generated.resources.Res
 import rickmortyapp.composeapp.generated.resources.rick_face
 
 @Composable
-fun CharactersScreen() {
+fun CharactersScreen(navigateToDetails: (CharacterModel) -> Unit) {
     val characterViewModel = koinViewModel<CharactersViewModel>()
     val state by characterViewModel.state.collectAsState()
     val characters = state.characters.collectAsLazyPagingItems()
 
-    CharactersGridList(characters, state)
+    CharactersGridList(characters, state, navigateToDetails)
 }
 
 @Composable
 fun CharactersGridList(
     characters: LazyPagingItems<CharacterModel>,
-    state: CharactersUiState
+    state: CharactersUiState,
+    navigateToDetails: (CharacterModel) -> Unit
 ) {
     LazyVerticalGrid(
         modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp),
@@ -90,7 +91,9 @@ fun CharactersGridList(
             else -> {
                 items(characters.itemCount) { pos ->
                     characters[pos]?.let {
-                        CharacterListItem(it)
+                        CharacterListItem(it) {
+                            navigateToDetails(it)
+                        }
                     }
                 }
 
@@ -110,13 +113,13 @@ fun CharactersGridList(
 }
 
 @Composable
-fun CharacterListItem(character: CharacterModel) {
+fun CharacterListItem(character: CharacterModel, onCharacterSelected: (CharacterModel) -> Unit) {
     Box(
         modifier = Modifier.clip(RoundedCornerShape(24))
             .border(2.dp, Color.Green, shape = RoundedCornerShape(0, 24, 0, 24))
             .fillMaxWidth()
             .height(150.dp)
-            .clickable { },
+            .clickable { onCharacterSelected(character) },
         contentAlignment = Alignment.BottomCenter
     ) {
         AsyncImage(

@@ -17,13 +17,13 @@ import com.example.rickmortyapp.core.ui.navigation.bottomNavigation.BottomBarIte
 import com.example.rickmortyapp.core.ui.navigation.bottomNavigation.NavigationBottomWrapper
 
 @Composable
-fun HomeScreen() {
+fun HomeScreen(mainNavController: NavHostController) {
     val items = listOf(BottomBarItem.Episodes(), BottomBarItem.Characters())
     val navController = rememberNavController()
 
     Scaffold(bottomBar = { BottomNavigation(items, navController) }) { paddingValues ->
         Box(Modifier.padding(paddingValues)) {
-            NavigationBottomWrapper(navController)
+            NavigationBottomWrapper(navController, mainNavController)
         }
     }
 }
@@ -36,7 +36,7 @@ fun BottomNavigation(items: List<BottomBarItem>, navController: NavHostControlle
     NavigationBar {
         items.forEach { item ->
             NavigationBarItem(
-                selected = currentDestination?.hierarchy?.any { it.route == item.route } == true,
+                selected = currentDestination?.hierarchy?.any { it == item.route } == true,
                 onClick = {
                     navController.navigate(item.route) {
                         navController.graph.startDestinationRoute?.let { route ->
