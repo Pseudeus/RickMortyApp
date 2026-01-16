@@ -1,15 +1,19 @@
 package com.example.rickmortyapp.core.ui.navigation
 
+import androidx.navigation3.runtime.NavKey
 import kotlinx.serialization.Serializable
 
 @Serializable
-data object Home
+data object Error : NavKey
 
 @Serializable
-data class CharacterDetails(val characterModel: String)
+data object Home : NavKey
+
+@Serializable
+data class CharacterDetails(val characterModel: String) : NavKey
 
 
-sealed interface HomeBottomNavPaths {
+sealed interface HomeBottomNavPaths : NavKey {
 
     @Serializable
     data object Episodes : HomeBottomNavPaths

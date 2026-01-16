@@ -67,6 +67,10 @@ kotlin {
             implementation(libs.ktor.client.js)
         }
         commonMain.dependencies {
+            //Navigation3
+            implementation(libs.androidx.navigation3.runtime)
+            implementation(libs.androidx.navigation3.ui)
+
             implementation(compose.runtime)
             implementation(compose.foundation)
             implementation(compose.material3)
